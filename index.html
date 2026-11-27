@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlantCosmos — Sera İzleme</title>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0f4f8;
+    color: #1a202c;
+    min-height: 100vh;
+  }
+
+  header {
+    background: #1B5C3A;
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  header h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.3px; }
+
+  #baglanti-durum {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  #durum-nokta {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #fbbf24;
+    transition: background 0.4s;
+  }
+
+  #durum-nokta.bagli    { background: #34d399; }
+  #durum-nokta.hata     { background: #f87171; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+  #son-guncelleme {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 20px;
+    text-align: right;
+  }
+
+  .kart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .kart {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kart-ikon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .kart-etiket {
+    font-size: 12px;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+
+  .kart-deger {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    transition: color 0.3s;
+  }
+
+  .kart-birim {
+    font-size: 16px;
+    font-weight: 400;
+    color: #718096;
+    margin-left: 2px;
+  }
+
+  .kart-durum {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .durum-iyi    { background: #d1fae5; color: #065f46; }
+  .durum-uyari  { background: #fef3c7; color: #92400e; }
+  .durum-tehlike{ background: #fee2e2; color: #991b1b; }
+
+  .grafik-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .grafik-kart {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .grafik-baslik {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 16px;
+  }
+
+  .grafik-alani { position: relative; height: 160px; }
+
+  .kamera-kart {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 28px;
+  }
+
+  .kamera-baslik {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kamera-baslik-sol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kamera-rozet {
+    font-size: 11px;
+    font-weight: 500;
+    background: #edf2f7;
+    color: #4a5568;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .kamera-placeholder {
+    background: #f7fafc;
+    border: 2px dashed #cbd5e0;
+    border-radius: 8px;
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #a0aec0;
+  }
+
+  .kamera-placeholder span { font-size: 48px; }
+  .kamera-placeholder p    { font-size: 14px; text-align: center; line-height: 1.6; }
+
+  .kamera-aktif {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 360px;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kamera-aktif img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .kamera-zaman-etiketi {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    backdrop-filter: blur(2px);
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #a0aec0;
+  }
+
+  @media (max-width: 480px) {
+    .kart-deger { font-size: 28px; }
+    main { padding: 16px 12px; }
+    header h1 { font-size: 16px; }
+    .kamera-aktif, .kamera-placeholder { height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌱 PlantCosmos — Sera İzleme</h1>
+  <div id="baglanti-durum">
+    <div id="durum-nokta"></div>
+    <span id="durum-yazi">Bağlanıyor...</span>
+  </div>
+</header>
+
+<main>
+  <div id="son-guncelleme">Son güncelleme: —</div>
+
+  <!-- SENSÖR KARTLARI -->
+  <div class="kart-grid">
+
+    <div class="kart">
+      <div class="kart-ikon">🌡️</div>
+      <div class="kart-etiket">Ortam Sıcaklığı</div>
+      <div class="kart-deger" id="sicaklik-deger">
+        —<span class="kart-birim">°C</span>
+      </div>
+      <div class="kart-durum" id="sicaklik-durum">—</div>
+    </div>
+
+    <div class="kart">
+      <div class="kart-ikon">💧</div>
+      <div class="kart-etiket">Ortam Nemi</div>
+      <div class="kart-deger" id="nem-deger">
+        —<span class="kart-birim">%</span>
+      </div>
+      <div class="kart-durum" id="nem-durum">—</div>
+    </div>
+
+    <div class="kart">
+      <div class="kart-ikon">🪴</div>
+      <div class="kart-etiket">Toprak Nemi</div>
+      <div class="kart-deger" id="toprak-deger">
+        —<span class="kart-birim">%</span>
+      </div>
+      <div class="kart-durum" id="toprak-durum">—</div>
+    </div>
+
+  </div>
+
+  <!-- GRAFİKLER -->
+  <div class="grafik-grid">
+    <div class="grafik-kart">
+      <div class="grafik-baslik">Sıcaklık geçmişi (son 20 okuma)</div>
+      <div class="grafik-alani"><canvas id="sicaklik-grafik"></canvas></div>
+    </div>
+    <div class="grafik-kart">
+      <div class="grafik-baslik">Nem geçmişi (son 20 okuma)</div>
+      <div class="grafik-alani"><canvas id="nem-grafik"></canvas></div>
+    </div>
+    <div class="grafik-kart">
+      <div class="grafik-baslik">Toprak nemi geçmişi (son 20 okuma)</div>
+      <div class="grafik-alani"><canvas id="toprak-grafik"></canvas></div>
+    </div>
+  </div>
+
+  <!-- KAMERA -->
+  <div class="kamera-kart">
+    <div class="kamera-baslik">
+      <div class="kamera-baslik-sol">
+        📷 Sera Kamera Görüntüsü
+      </div>
+      <span class="kamera-rozet" id="kamera-durum-rozet">Saatlik Kayıt (Jetson Nano)</span>
+    </div>
+    <div id="kamera-alan">
+      <div class="kamera-placeholder">
+        <span>📷</span>
+        <p>Henüz kamera görüntüsü yüklenmedi.<br>
+           Jetson Nano saatlik çekim yaptığında son kare burada görünecektir.<br>
+           <small style="color:#cbd5e0">Firebase Realtime Database (sera_kamera) dinleniyor</small>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>PlantCosmos Sera İzleme Sistemi • Trakya Üniversitesi</footer>
+
+<script>
+// ── FIREBASE YAPILANDIRMASI ─────────────────────────────────
+const firebaseConfig = {
+  apiKey:            "AIzaSyDQE4jyC2QHXQ6FjIPGZR4mepIOj_lPrPg",
+  authDomain:        "plantcosmos-ef176.firebaseapp.com",
+  databaseURL:       "https://plantcosmos-ef176-default-rtdb.firebaseio.com",
+  projectId:         "plantcosmos-ef176",
+  storageBucket:     "plantcosmos-ef176.appspot.com",
+  messagingSenderId: "841005352773",
+  appId:             "1:841005352773:web:649954d16ff59cd4b5e02c"
+};
+
+// Firebase'deki veri yolları
+const VERI_YOLU   = "sensor_verileri";
+const KAMERA_YOLU = "sera_kamera";
+
+// Alan adları
+const ALANLAR = {
+  sicaklik: "sicaklik",
+  nem:      "ortam_nemi",
+  toprak:   "toprak_nemi"
+};
+
+// ── EŞİK DEĞERLERİ ─────────────────────────────────────────
+const ESIKLER = {
+  sicaklik: { iyi: [18, 30], uyari: [10, 38] },
+  nem:      { iyi: [50, 80], uyari: [30, 90] },
+  toprak:   { iyi: [40, 70], uyari: [20, 85] }
+};
+
+// ── GRAFİK VERİSİ ──────────────────────────────────────────
+const MAX_NOKTA = 20;
+
+// ── GRAFİK KURULUMU ────────────────────────────────────────
+function grafik(canvasId, renk, birim) {
+  return new Chart(document.getElementById(canvasId), {
+    type: "line",
+    data: {
+      labels: [],
+      datasets: [{
+        data: [],
+        borderColor: renk,
+        backgroundColor: renk + "20",
+        borderWidth: 2,
+        pointRadius: 3,
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 300 },
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { font: { size: 10 }, maxTicksLimit: 6 }, grid: { display: false } },
+        y: { ticks: { font: { size: 10 }, callback: v => v + birim } }
+      }
+    }
+  });
+}
+
+const grafikler = {
+  sicaklik: grafik("sicaklik-grafik", "#e53e3e", "°C"),
+  nem:      grafik("nem-grafik",      "#3182ce", "%"),
+  toprak:   grafik("toprak-grafik",   "#38a169", "%")
+};
+
+// ── DURUM HESAPLA ──────────────────────────────────────────
+function durumuHesapla(deger, alan) {
+  const e = ESIKLER[alan];
+  if (deger >= e.iyi[0]    && deger <= e.iyi[1])    return { metin: "Normal",  sinif: "durum-iyi" };
+  if (deger >= e.uyari[0]  && deger <= e.uyari[1])  return { metin: "Dikkat",  sinif: "durum-uyari" };
+  return { metin: "Kritik", sinif: "durum-tehlike" };
+}
+
+// ── KARTIN GÜNCELLENMESİ ───────────────────────────────────
+function kartiGuncelle(alan, deger) {
+  const elemanlar = {
+    sicaklik: { deger: "sicaklik-deger", durum: "sicaklik-durum", birim: "°C" },
+    nem:      { deger: "nem-deger",      durum: "nem-durum",      birim: "%" },
+    toprak:   { deger: "toprak-deger",   durum: "toprak-durum",   birim: "%" }
+  };
+
+  const el = elemanlar[alan];
+  const d  = durumuHesapla(deger, alan);
+
+  document.getElementById(el.deger).innerHTML =
+    Math.round(deger * 10) / 10 + `<span class="kart-birim">${el.birim}</span>`;
+
+  const durumEl = document.getElementById(el.durum);
+  durumEl.textContent = d.metin;
+  durumEl.className   = "kart-durum " + d.sinif;
+}
+
+// ── GRAFİĞİ GÜNCELLE ───────────────────────────────────────
+function grafikiGuncelle(alan, deger, zaman) {
+  const g = grafikler[alan];
+  g.data.labels.push(zaman);
+  g.data.datasets[0].data.push(deger);
+
+  if (g.data.labels.length > MAX_NOKTA) {
+    g.data.labels.shift();
+    g.data.datasets[0].data.shift();
+  }
+  g.update();
+}
+
+// ── FIREBASE SENSÖR VERİSİNİ İŞLE ──────────────────────────
+function veriyiIsle(snapshot) {
+  const ham = snapshot.val();
+  if (!ham) return;
+
+  const simdi     = ham.son_guncelleme ?? new Date().toLocaleTimeString("tr-TR");
+  const zamanKisa = simdi.includes(" ") ? simdi.split(" ")[1] : simdi;
+  const sicaklik  = parseFloat(ham[ALANLAR.sicaklik] ?? 0);
+  const nem       = parseFloat(ham[ALANLAR.nem]      ?? 0);
+  const toprak    = parseFloat(ham[ALANLAR.toprak]   ?? 0);
+
+  kartiGuncelle("sicaklik", sicaklik);
+  kartiGuncelle("nem",      nem);
+  kartiGuncelle("toprak",   toprak);
+
+  grafikiGuncelle("sicaklik", sicaklik, zamanKisa);
+  grafikiGuncelle("nem",      nem,      zamanKisa);
+  grafikiGuncelle("toprak",   toprak,   zamanKisa);
+
+  document.getElementById("son-guncelleme").textContent = "Son güncelleme: " + simdi;
+
+  const nokta = document.getElementById("durum-nokta");
+  const yazi  = document.getElementById("durum-yazi");
+  nokta.className = "bagli";
+  yazi.textContent = "Bağlı";
+}
+
+// ── FIREBASE KAMERA GÖRÜNTÜSÜNÜ İŞLE ───────────────────────
+function kameraVerisiniIsle(snapshot) {
+  const veri = snapshot.val();
+  if (!veri || !veri.goruntu) return;
+
+  const alan = document.getElementById("kamera-alan");
+  const rozet = document.getElementById("kamera-durum-rozet");
+
+  if (veri.cekilme_zamani) {
+    rozet.textContent = "Güncel • " + veri.cekilme_zamani;
+    rozet.style.background = "#d1fae5";
+    rozet.style.color = "#065f46";
+  }
+
+  alan.innerHTML = `
+    <div class="kamera-aktif">
+      <img src="${veri.goruntu}" alt="Son sera görüntüsü"
+           onerror="this.parentElement.innerHTML='<div style=\'color:#a0aec0;text-align:center;padding:80px 20px\'>Görüntü verisi yüklenemedi</div>'">
+      ${veri.cekilme_zamani ? `<div class="kamera-zaman-etiketi">Çekim: ${veri.cekilme_zamani}</div>` : ""}
+    </div>`;
+}
+
+// ── FIREBASE BAŞLAT ────────────────────────────────────────
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// Sensör verilerini dinle
+db.ref(VERI_YOLU).on("value",
+  snapshot => { veriyiIsle(snapshot); },
+  error => {
+    document.getElementById("durum-nokta").className = "hata";
+    document.getElementById("durum-yazi").textContent = "Bağlantı hatası";
+    console.error("Firebase sensör hatası:", error);
+  }
+);
+
+// Kamera verisini dinle
+db.ref(KAMERA_YOLU).on("value",
+  snapshot => { kameraVerisiniIsle(snapshot); },
+  error => {
+    console.error("Firebase kamera hatası:", error);
+  }
+);
+</script>
+</body>
+</html>
