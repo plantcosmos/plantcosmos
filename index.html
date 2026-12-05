@@ -112,6 +112,116 @@
   .durum-uyari  { background: #fef3c7; color: #92400e; }
   .durum-tehlike{ background: #fee2e2; color: #991b1b; }
 
+  /* ── RÖLE KONTROL PANELİ STİLLERİ ── */
+  .role-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 28px;
+  }
+
+  .role-panel-baslik {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .role-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .role-kart {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .role-kart.acik {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+
+  .role-ust {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .role-ad {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a202c;
+  }
+
+  .role-alt-bilgi {
+    font-size: 11px;
+    color: #718096;
+  }
+
+  .role-rozet {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    color: #4a5568;
+  }
+
+  .role-kart.acik .role-rozet {
+    background: #1B5C3A;
+    color: #ffffff;
+  }
+
+  .role-buton-grup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .role-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .role-btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ac {
+    background: #1B5C3A;
+    color: white;
+  }
+
+  .btn-ac:hover {
+    background: #15472d;
+  }
+
+  .btn-kapat {
+    background: #e2e8f0;
+    color: #2d3748;
+  }
+
+  .btn-kapat:hover {
+    background: #cbd5e0;
+  }
+
   .grafik-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -273,6 +383,73 @@
 
   </div>
 
+  <!-- RÖLE KONTROL PANELİ -->
+  <div class="role-panel">
+    <div class="role-panel-baslik">
+      <span>⚡ Aktüatör / Röle Kontrolü (ESP-01)</span>
+      <span class="kamera-rozet">4 Kanal (relays)</span>
+    </div>
+    <div class="role-grid">
+
+      <div class="role-kart" id="kart-relay1">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 1</div>
+            <div class="role-alt-bilgi">Sulama / Pompa</div>
+          </div>
+          <span class="role-rozet" id="durum-relay1">KAPALI</span>
+        </div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay1', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay1', 0)">KAPAT</button>
+        </div>
+      </div>
+
+      <div class="role-kart" id="kart-relay2">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 2</div>
+            <div class="role-alt-bilgi">Aydınlatma</div>
+          </div>
+          <span class="role-rozet" id="durum-relay2">KAPALI</span>
+        </div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay2', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay2', 0)">KAPAT</button>
+        </div>
+      </div>
+
+      <div class="role-kart" id="kart-relay3">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 3</div>
+            <div class="role-alt-bilgi">Havalandırma / Fan</div>
+          </div>
+          <span class="role-rozet" id="durum-relay3">KAPALI</span>
+        </div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay3', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay3', 0)">KAPAT</button>
+        </div>
+      </div>
+
+      <div class="role-kart" id="kart-relay4">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 4</div>
+            <div class="role-alt-bilgi">Yedek Kanal</div>
+          </div>
+          <span class="role-rozet" id="durum-relay4">KAPALI</span>
+        </div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay4', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay4', 0)">KAPAT</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- GRAFİKLER -->
   <div class="grafik-grid">
     <div class="grafik-kart">
@@ -327,6 +504,7 @@ const firebaseConfig = {
 // Firebase'deki veri yolları
 const VERI_YOLU   = "sensor_verileri";
 const KAMERA_YOLU = "sera_kamera";
+const RELAY_YOLU  = "relays";
 
 // Alan adları
 const ALANLAR = {
@@ -469,6 +647,29 @@ function kameraVerisiniIsle(snapshot) {
     </div>`;
 }
 
+// ── RÖLE KONTROL FONKSİYONLARI ─────────────────────────────
+function roleAyarla(relayAdi, durum) {
+  db.ref(RELAY_YOLU + "/" + relayAdi).set(durum)
+    .catch(error => {
+      alert("Röle komutu gönderilemedi: " + error.message);
+      console.error("Firebase röle yazma hatası:", error);
+    });
+}
+
+function roleDurumlariniIsle(snapshot) {
+  const veriler = snapshot.val() || {};
+  ["relay1", "relay2", "relay3", "relay4"].forEach(relay => {
+    const acikMi  = veriler[relay] === 1 || veriler[relay] === true;
+    const kartEl  = document.getElementById("kart-" + relay);
+    const rozetEl = document.getElementById("durum-" + relay);
+
+    if (kartEl && rozetEl) {
+      kartEl.classList.toggle("acik", acikMi);
+      rozetEl.textContent = acikMi ? "AÇIK" : "KAPALI";
+    }
+  });
+}
+
 // ── FIREBASE BAŞLAT ────────────────────────────────────────
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
@@ -480,6 +681,14 @@ db.ref(VERI_YOLU).on("value",
     document.getElementById("durum-nokta").className = "hata";
     document.getElementById("durum-yazi").textContent = "Bağlantı hatası";
     console.error("Firebase sensör hatası:", error);
+  }
+);
+
+// Röle durumlarını dinle
+db.ref(RELAY_YOLU).on("value",
+  snapshot => { roleDurumlariniIsle(snapshot); },
+  error => {
+    console.error("Firebase röle okuma hatası:", error);
   }
 );
 
