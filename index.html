@@ -24,11 +24,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
   }
 
   header h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.3px; }
-  header .alt-baslik { font-size: 12px; opacity: 0.75; margin-top: 2px; font-weight: 400; }
 
   #baglanti-durum {
     display: flex;
@@ -36,7 +34,6 @@
     gap: 8px;
     font-size: 13px;
     opacity: 0.9;
-    white-space: nowrap;
   }
 
   #durum-nokta {
@@ -45,33 +42,22 @@
     background: #fbbf24;
     transition: background 0.4s;
   }
-  #durum-nokta.bagli { background: #34d399; }
-  #durum-nokta.hata  { background: #f87171; }
+
+  #durum-nokta.bagli    { background: #34d399; }
+  #durum-nokta.hata     { background: #f87171; }
 
   main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
 
-  .bolum-baslik {
+  #son-guncelleme {
     font-size: 13px;
-    font-weight: 600;
-    color: #4a5568;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin: 0 0 12px 2px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
-  .bolum-baslik small {
-    font-size: 12px;
-    font-weight: 400;
     color: #718096;
-    text-transform: none;
-    letter-spacing: 0;
+    margin-bottom: 20px;
+    text-align: right;
   }
 
   .kart-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 16px;
     margin-bottom: 28px;
   }
@@ -79,16 +65,17 @@
   .kart {
     background: white;
     border-radius: 12px;
-    padding: 18px;
+    padding: 20px;
     border: 1px solid #e2e8f0;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
 
-  .kart-ust { display: flex; justify-content: space-between; align-items: flex-start; }
-  .kart-ikon { font-size: 26px; line-height: 1; }
-  .kart-kaynak { font-size: 10px; color: #a0aec0; text-align: right; line-height: 1.3; }
+  .kart-ikon {
+    font-size: 28px;
+    line-height: 1;
+  }
 
   .kart-etiket {
     font-size: 12px;
@@ -99,13 +86,14 @@
   }
 
   .kart-deger {
-    font-size: 34px;
+    font-size: 36px;
     font-weight: 700;
     line-height: 1;
+    transition: color 0.3s;
   }
 
   .kart-birim {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
     color: #718096;
     margin-left: 2px;
@@ -118,16 +106,14 @@
     border-radius: 20px;
     display: inline-block;
     width: fit-content;
-    background: #edf2f7;
-    color: #4a5568;
   }
 
-  .durum-iyi     { background: #d1fae5; color: #065f46; }
-  .durum-uyari   { background: #fef3c7; color: #92400e; }
-  .durum-tehlike { background: #fee2e2; color: #991b1b; }
-  .durum-bos     { background: #edf2f7; color: #718096; }
+  .durum-iyi    { background: #d1fae5; color: #065f46; }
+  .durum-uyari  { background: #fef3c7; color: #92400e; }
+  .durum-tehlike{ background: #fee2e2; color: #991b1b; }
 
-  .panel {
+  /* ── RÖLE KONTROL PANELİ STİLLERİ ── */
+  .role-panel {
     background: white;
     border-radius: 12px;
     padding: 20px;
@@ -135,7 +121,7 @@
     margin-bottom: 28px;
   }
 
-  .panel-baslik {
+  .role-panel-baslik {
     font-size: 14px;
     font-weight: 600;
     color: #2d3748;
@@ -143,58 +129,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
   }
 
-  .rozet {
-    font-size: 11px;
-    font-weight: 500;
-    background: #edf2f7;
-    color: #4a5568;
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
-
-  /* ── SULAMA PANELİ ── */
-  .sulama-grid {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) 2fr;
-    gap: 20px;
-  }
-
-  .ayar-form { display: flex; flex-direction: column; gap: 12px; }
-  .ayar-satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .ayar-satir label { font-size: 13px; color: #2d3748; }
-  .ayar-satir .giris { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #718096; }
-  .ayar-satir input {
-    width: 76px;
-    padding: 7px 9px;
-    border: 1px solid #cbd5e0;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: 600;
-    text-align: right;
-  }
-  .ayar-satir input:focus { outline: 2px solid #86efac; border-color: #1B5C3A; }
-  .ayar-not { font-size: 12px; color: #718096; line-height: 1.5; }
-
-  .ozet-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .ozet-kutu { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; }
-  .ozet-kutu .e { font-size: 11px; color: #718096; }
-  .ozet-kutu .d { font-size: 18px; font-weight: 700; margin-top: 4px; }
-
-  table.log { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.log th { text-align: left; font-weight: 600; color: #4a5568; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid #e2e8f0; }
-  table.log td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; font-variant-numeric: tabular-nums; }
-  .log-bos { font-size: 13px; color: #a0aec0; padding: 10px 0; }
-
-  /* ── RÖLE ── */
   .role-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -211,10 +147,28 @@
     gap: 12px;
     transition: border-color 0.25s, background 0.25s;
   }
-  .role-kart.acik { background: #f0fdf4; border-color: #86efac; }
-  .role-ust { display: flex; align-items: center; justify-content: space-between; }
-  .role-ad { font-size: 14px; font-weight: 600; color: #1a202c; }
-  .role-alt-bilgi { font-size: 11px; color: #718096; }
+
+  .role-kart.acik {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+
+  .role-ust {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .role-ad {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a202c;
+  }
+
+  .role-alt-bilgi {
+    font-size: 11px;
+    color: #718096;
+  }
 
   .role-rozet {
     font-size: 11px;
@@ -224,38 +178,137 @@
     background: #e2e8f0;
     color: #4a5568;
   }
-  .role-kart.acik .role-rozet { background: #1B5C3A; color: #ffffff; }
 
-  .buton-grup { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .role-kart.acik .role-rozet {
+    background: #1B5C3A;
+    color: #ffffff;
+  }
 
-  .btn {
+  .role-buton-grup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .role-btn {
     border: none;
     border-radius: 7px;
-    padding: 8px 12px;
+    padding: 8px 10px;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
+    transition: opacity 0.2s, transform 0.1s;
   }
-  .btn:active { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.5; cursor: default; }
-  .btn-ana { background: #1B5C3A; color: white; }
-  .btn-ana:hover { background: #15472d; }
-  .btn-ikincil { background: #e2e8f0; color: #2d3748; }
-  .btn-ikincil:hover { background: #cbd5e0; }
 
-  /* ── GRAFİK ── */
+  .role-btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ac {
+    background: #1B5C3A;
+    color: white;
+  }
+
+  .btn-ac:hover {
+    background: #15472d;
+  }
+
+  .btn-kapat {
+    background: #e2e8f0;
+    color: #2d3748;
+  }
+
+  .btn-kapat:hover {
+    background: #cbd5e0;
+  }
+
+  /* ── MT15 HAVA KALİTESİ ── */
+  .bolum-baslik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 12px;
+  }
+
+  .bolum-alt {
+    font-size: 12px;
+    font-weight: 400;
+    color: #718096;
+  }
+
+  .kart-deger.kucuk { font-size: 26px; }
+
+  /* PM1, PM2.5, PM10 her ekranda aynı satırda */
+  .kart-grid.pm-satir { grid-template-columns: repeat(3, 1fr); }
+
+  @media (max-width: 480px) {
+    .kart-grid.pm-satir { gap: 8px; }
+    .kart-grid.pm-satir .kart { padding: 12px; }
+    .kart-grid.pm-satir .kart-deger { font-size: 22px; }
+    .kart-grid.pm-satir .kart-birim { font-size: 11px; }
+  }
+
   .grafik-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 16px;
     margin-bottom: 28px;
   }
-  .grafik-kart { background: white; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; }
-  .grafik-baslik { font-size: 14px; font-weight: 600; color: #2d3748; margin-bottom: 16px; }
+
+  .grafik-kart {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .grafik-baslik {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 16px;
+  }
+
   .grafik-alani { position: relative; height: 160px; }
 
-  /* ── KAMERA ── */
+  .kamera-kart {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 28px;
+  }
+
+  .kamera-baslik {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kamera-baslik-sol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kamera-rozet {
+    font-size: 11px;
+    font-weight: 500;
+    background: #edf2f7;
+    color: #4a5568;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
   .kamera-placeholder {
     background: #f7fafc;
     border: 2px dashed #cbd5e0;
@@ -268,20 +321,26 @@
     gap: 12px;
     color: #a0aec0;
   }
+
   .kamera-placeholder span { font-size: 48px; }
-  .kamera-placeholder p { font-size: 14px; text-align: center; line-height: 1.6; }
+  .kamera-placeholder p    { font-size: 14px; text-align: center; line-height: 1.6; }
 
   .kamera-aktif {
     position: relative;
     border-radius: 8px;
     overflow: hidden;
-    height: 400px;
+    height: 360px;
     background: #0f172a;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .kamera-aktif img { width: 100%; height: 100%; object-fit: contain; }
+
+  .kamera-aktif img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
 
   .kamera-zaman-etiketi {
     position: absolute;
@@ -292,39 +351,19 @@
     padding: 4px 10px;
     border-radius: 6px;
     font-size: 12px;
+    backdrop-filter: blur(2px);
   }
 
-  /* ── BİLDİRİM ── */
-  #bildirim {
-    position: fixed;
-    left: 50%;
-    bottom: 24px;
-    transform: translateX(-50%) translateY(20px);
-    background: #1a202c;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 13px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s, transform 0.25s;
-    z-index: 10;
-    max-width: 90vw;
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #a0aec0;
   }
-  #bildirim.goster { opacity: 1; transform: translateX(-50%) translateY(0); }
-  #bildirim.hata { background: #991b1b; }
 
-  footer { text-align: center; padding: 20px; font-size: 12px; color: #a0aec0; }
-
-  @media (max-width: 720px) {
-    .sulama-grid { grid-template-columns: 1fr; }
-  }
   @media (max-width: 480px) {
-    .kart-deger { font-size: 26px; }
-    .kart-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .kart { padding: 14px; }
+    .kart-deger { font-size: 28px; }
     main { padding: 16px 12px; }
-    header { padding: 14px 16px; }
     header h1 { font-size: 16px; }
     .kamera-aktif, .kamera-placeholder { height: 240px; }
   }
@@ -333,10 +372,7 @@
 <body>
 
 <header>
-  <div>
-    <h1>🌱 PlantCosmos — Sera İzleme</h1>
-    <div class="alt-baslik">NFT hidroponik marul yetiştirme sistemi • 3 kanal / 30 yuva</div>
-  </div>
+  <h1>🌱 PlantCosmos — Sera İzleme</h1>
   <div id="baglanti-durum">
     <div id="durum-nokta"></div>
     <span id="durum-yazi">Bağlanıyor...</span>
@@ -344,122 +380,218 @@
 </header>
 
 <main>
+  <div id="son-guncelleme">Son güncelleme: —</div>
 
-  <!-- ORTAM -->
-  <div class="bolum-baslik">Ortam <small id="ortam-guncelleme">Son güncelleme: —</small></div>
-  <div class="kart-grid">
-    <div class="kart">
-      <div class="kart-ust"><div class="kart-ikon">🌡️</div><div class="kart-kaynak">DHT11<br>ESP-01</div></div>
-      <div class="kart-etiket">Ortam Sıcaklığı</div>
-      <div class="kart-deger" id="sicaklik-deger">—<span class="kart-birim">°C</span></div>
-      <div class="kart-durum" id="sicaklik-durum">Veri bekleniyor</div>
-    </div>
-    <div class="kart">
-      <div class="kart-ust"><div class="kart-ikon">💧</div><div class="kart-kaynak">DHT11<br>ESP-01</div></div>
-      <div class="kart-etiket">Ortam Nemi</div>
-      <div class="kart-deger" id="nem-deger">—<span class="kart-birim">%</span></div>
-      <div class="kart-durum" id="nem-durum">Veri bekleniyor</div>
-    </div>
+  <!-- MT15 SENSÖRÜ -->
+  <div class="bolum-baslik">
+    <span>🌬️ Ortam ve Hava Kalitesi (MT15)</span>
+    <span class="bolum-alt" id="mt15-bilgi">Bekleniyor...</span>
   </div>
 
-  <!-- BESİN ÇÖZELTİSİ -->
-  <div class="bolum-baslik">Besin Çözeltisi <small id="su-guncelleme">Son güncelleme: —</small></div>
+  <!-- 1. satır: sıcaklık, nem, CO₂, formaldehit, indeks -->
   <div class="kart-grid">
+
     <div class="kart">
-      <div class="kart-ust"><div class="kart-ikon">🌊</div><div class="kart-kaynak">DS18B20<br>ESP32</div></div>
-      <div class="kart-etiket">Su Sıcaklığı</div>
-      <div class="kart-deger" id="su_sicaklik-deger">—<span class="kart-birim">°C</span></div>
-      <div class="kart-durum" id="su_sicaklik-durum">Veri bekleniyor</div>
+      <div class="kart-ikon">🌡️</div>
+      <div class="kart-etiket">Sıcaklık</div>
+      <div class="kart-deger" id="sicaklik-deger">—<span class="kart-birim">°C</span></div>
+      <div class="kart-durum" id="sicaklik-durum">—</div>
     </div>
+
     <div class="kart">
-      <div class="kart-ust"><div class="kart-ikon">🧪</div><div class="kart-kaynak">TDS Meter V1.0<br>ESP32</div></div>
+      <div class="kart-ikon">💧</div>
+      <div class="kart-etiket">Nem</div>
+      <div class="kart-deger" id="nem-deger">—<span class="kart-birim">%</span></div>
+      <div class="kart-durum" id="nem-durum">—</div>
+    </div>
+
+    <div class="kart">
+      <div class="kart-ikon">🫁</div>
+      <div class="kart-etiket">CO₂</div>
+      <div class="kart-deger" id="co2-deger">—<span class="kart-birim">ppm</span></div>
+      <div class="kart-durum" id="co2-durum">—</div>
+    </div>
+
+    <div class="kart">
+      <div class="kart-ikon">🧪</div>
+      <div class="kart-etiket">Formaldehit (HCHO)</div>
+      <div class="kart-deger kucuk" id="formaldehit-deger">—<span class="kart-birim">mg/m³</span></div>
+      <div class="kart-durum" id="formaldehit-durum">—</div>
+    </div>
+
+    <div class="kart">
+      <div class="kart-ikon">🏷️</div>
+      <div class="kart-etiket">Hava Kalitesi İndeksi</div>
+      <div class="kart-deger kucuk" id="hki-deger">—</div>
+      <div class="kart-durum" id="hki-durum">—</div>
+    </div>
+
+  </div>
+
+  <!-- 2. satır: PM1, PM2.5, PM10 yan yana -->
+  <div class="kart-grid pm-satir">
+
+    <div class="kart">
+      <div class="kart-ikon">🔬</div>
+      <div class="kart-etiket">PM1</div>
+      <div class="kart-deger" id="pm1-deger">—<span class="kart-birim">µg/m³</span></div>
+      <div class="kart-durum" id="pm1-durum">—</div>
+    </div>
+
+    <div class="kart">
+      <div class="kart-ikon">🌫️</div>
+      <div class="kart-etiket">PM2.5</div>
+      <div class="kart-deger" id="pm25-deger">—<span class="kart-birim">µg/m³</span></div>
+      <div class="kart-durum" id="pm25-durum">—</div>
+    </div>
+
+    <div class="kart">
+      <div class="kart-ikon">💨</div>
+      <div class="kart-etiket">PM10</div>
+      <div class="kart-deger" id="pm10-deger">—<span class="kart-birim">µg/m³</span></div>
+      <div class="kart-durum" id="pm10-durum">—</div>
+    </div>
+
+  </div>
+
+  <!-- 3. satır: su ölçümleri (TDS, EC, su sıcaklığı) -->
+  <div class="bolum-baslik">
+    <span>💧 Su / Besin Çözeltisi</span>
+    <span class="bolum-alt" id="su-bilgi">Bekleniyor...</span>
+  </div>
+  <div class="kart-grid pm-satir">
+
+    <div class="kart">
+      <div class="kart-ikon">🧂</div>
       <div class="kart-etiket">TDS</div>
       <div class="kart-deger" id="tds-deger">—<span class="kart-birim">ppm</span></div>
-      <div class="kart-durum" id="tds-durum">Veri bekleniyor</div>
+      <div class="kart-durum" id="tds-durum">—</div>
     </div>
+
     <div class="kart">
-      <div class="kart-ust"><div class="kart-ikon">⚡</div><div class="kart-kaynak">TDS Meter V1.0<br>ESP32</div></div>
+      <div class="kart-ikon">⚡</div>
       <div class="kart-etiket">EC</div>
-      <div class="kart-deger" id="ec-deger">—<span class="kart-birim">µS/cm</span></div>
-      <div class="kart-durum" id="ec-durum">Veri bekleniyor</div>
+      <div class="kart-deger" id="ec-deger">—<span class="kart-birim">mS/cm</span></div>
+      <div class="kart-durum" id="ec-durum">—</div>
     </div>
+
+    <div class="kart">
+      <div class="kart-ikon">🌡️</div>
+      <div class="kart-etiket">Su Sıcaklığı</div>
+      <div class="kart-deger" id="su_sicakligi-deger">—<span class="kart-birim">°C</span></div>
+      <div class="kart-durum" id="su_sicakligi-durum">—</div>
+    </div>
+
   </div>
 
-  <!-- SULAMA -->
-  <div class="panel">
-    <div class="panel-baslik">
-      <span>🚿 Sulama Zamanlaması (Pompa)</span>
-      <span class="rozet" id="pompa-rozet">—</span>
+  <!-- RÖLE KONTROL PANELİ -->
+  <div class="role-panel">
+    <div class="role-panel-baslik">
+      <span>⚡ Aktüatör / Röle Kontrolü (ESP-01)</span>
+      <span class="kamera-rozet">4 Kanal (relays)</span>
     </div>
-    <div class="sulama-grid">
-      <form class="ayar-form" id="pompa-form" onsubmit="pompaAyarKaydet(event)">
-        <div class="ayar-satir">
-          <label for="acik-dk">Çalışma süresi</label>
-          <span class="giris"><input type="number" id="acik-dk" min="1" max="240" step="1" required> dk</span>
-        </div>
-        <div class="ayar-satir">
-          <label for="kapali-dk">Bekleme süresi</label>
-          <span class="giris"><input type="number" id="kapali-dk" min="1" max="240" step="1" required> dk</span>
-        </div>
-        <div class="buton-grup">
-          <button type="submit" class="btn btn-ana" id="pompa-kaydet">Kaydet</button>
-          <button type="button" class="btn btn-ikincil" onclick="pompaFormuSifirla()">Geri al</button>
-        </div>
-        <p class="ayar-not">Pompa, kaydedilen sürelere göre döngüsel olarak çalışır. Yeni değerler ESP-01 tarafından Firebase'den okunarak uygulanır.</p>
-      </form>
+    <div class="role-grid">
 
-      <div>
-        <div class="ozet-grid">
-          <div class="ozet-kutu"><div class="e">Oturum sayısı</div><div class="d" id="ozet-oturum">—</div></div>
-          <div class="ozet-kutu"><div class="e">Toplam çalışma</div><div class="d" id="ozet-toplam">—</div></div>
-          <div class="ozet-kutu"><div class="e">Son oturum</div><div class="d" id="ozet-son">—</div></div>
-          <div class="ozet-kutu"><div class="e">Özet güncellemesi</div><div class="d" id="ozet-zaman" style="font-size:14px">—</div></div>
+      <div class="role-kart" id="kart-relay1">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 1</div>
+            <div class="role-alt-bilgi">Sulama / Pompa</div>
+          </div>
+          <span class="role-rozet" id="durum-relay1">KAPALI</span>
         </div>
-        <table class="log">
-          <thead><tr><th>Başlangıç</th><th>Bitiş</th><th>Süre</th><th>Ayar (çalış / bekle)</th></tr></thead>
-          <tbody id="log-govde"></tbody>
-        </table>
-        <div class="log-bos" id="log-bos">Henüz pompa kaydı yok.</div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay1', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay1', 0)">KAPAT</button>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- RÖLE -->
-  <div class="panel">
-    <div class="panel-baslik">
-      <span>🔌 Röle Kontrolü (ESP-01)</span>
-      <span class="rozet">4 kanal • elle kontrol</span>
+      <div class="role-kart" id="kart-relay2">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 2</div>
+            <div class="role-alt-bilgi">Aydınlatma</div>
+          </div>
+          <span class="role-rozet" id="durum-relay2">KAPALI</span>
+        </div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay2', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay2', 0)">KAPAT</button>
+        </div>
+      </div>
+
+      <div class="role-kart" id="kart-relay3">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 3</div>
+            <div class="role-alt-bilgi">Havalandırma / Fan</div>
+          </div>
+          <span class="role-rozet" id="durum-relay3">KAPALI</span>
+        </div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay3', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay3', 0)">KAPAT</button>
+        </div>
+      </div>
+
+      <div class="role-kart" id="kart-relay4">
+        <div class="role-ust">
+          <div>
+            <div class="role-ad">Röle 4</div>
+            <div class="role-alt-bilgi">Yedek Kanal</div>
+          </div>
+          <span class="role-rozet" id="durum-relay4">KAPALI</span>
+        </div>
+        <div class="role-buton-grup">
+          <button class="role-btn btn-ac" onclick="roleAyarla('relay4', 1)">AÇ</button>
+          <button class="role-btn btn-kapat" onclick="roleAyarla('relay4', 0)">KAPAT</button>
+        </div>
+      </div>
+
     </div>
-    <div class="role-grid" id="role-grid"></div>
   </div>
 
   <!-- GRAFİKLER -->
-  <div class="bolum-baslik">Ölçüm Geçmişi <small>son 20 okuma</small></div>
   <div class="grafik-grid">
-    <div class="grafik-kart"><div class="grafik-baslik">Ortam sıcaklığı</div><div class="grafik-alani"><canvas id="sicaklik-grafik"></canvas></div></div>
-    <div class="grafik-kart"><div class="grafik-baslik">Ortam nemi</div><div class="grafik-alani"><canvas id="nem-grafik"></canvas></div></div>
-    <div class="grafik-kart"><div class="grafik-baslik">Su sıcaklığı</div><div class="grafik-alani"><canvas id="su_sicaklik-grafik"></canvas></div></div>
-    <div class="grafik-kart"><div class="grafik-baslik">EC</div><div class="grafik-alani"><canvas id="ec-grafik"></canvas></div></div>
+    <div class="grafik-kart">
+      <div class="grafik-baslik">Sıcaklık geçmişi (son 20 okuma)</div>
+      <div class="grafik-alani"><canvas id="sicaklik-grafik"></canvas></div>
+    </div>
+    <div class="grafik-kart">
+      <div class="grafik-baslik">Nem geçmişi (son 20 okuma)</div>
+      <div class="grafik-alani"><canvas id="nem-grafik"></canvas></div>
+    </div>
+    <div class="grafik-kart">
+      <div class="grafik-baslik">CO₂ geçmişi (MT15, son 20 okuma)</div>
+      <div class="grafik-alani"><canvas id="co2-grafik"></canvas></div>
+    </div>
+    <div class="grafik-kart">
+      <div class="grafik-baslik">PM2.5 geçmişi (MT15, son 20 okuma)</div>
+      <div class="grafik-alani"><canvas id="pm25-grafik"></canvas></div>
+    </div>
   </div>
 
   <!-- KAMERA -->
-  <div class="panel">
-    <div class="panel-baslik">
-      <span>📷 Bitki Görüntüsü</span>
-      <span class="rozet" id="kamera-durum-rozet">Saatlik kayıt (Jetson Nano)</span>
+  <div class="kamera-kart">
+    <div class="kamera-baslik">
+      <div class="kamera-baslik-sol">
+        📷 Sera Kamera Görüntüsü
+      </div>
+      <span class="kamera-rozet" id="kamera-durum-rozet">Saatlik Kayıt (Jetson Nano)</span>
     </div>
     <div id="kamera-alan">
       <div class="kamera-placeholder">
         <span>📷</span>
         <p>Henüz kamera görüntüsü yüklenmedi.<br>
-           Jetson Nano saatlik çekim yaptığında son kare burada görünecektir.</p>
+           Jetson Nano saatlik çekim yaptığında son kare burada görünecektir.<br>
+           <small style="color:#cbd5e0">Firebase Realtime Database (sera_kamera) dinleniyor</small>
+        </p>
       </div>
     </div>
   </div>
 
 </main>
 
-<div id="bildirim"></div>
 <footer>PlantCosmos Sera İzleme Sistemi • Trakya Üniversitesi</footer>
 
 <script>
@@ -474,320 +606,296 @@ const firebaseConfig = {
   appId:             "1:841005352773:web:649954d16ff59cd4b5e02c"
 };
 
-// ── VERİ YOLLARI ───────────────────────────────────────────
-// ORTAM_YOLU : ESP-01 + DHT11 → { sicaklik, ortam_nemi, son_guncelleme }
-// SU_YOLU    : ESP32 + DS18B20 + TDS Meter → { su_sicakligi, tds, ec, son_guncelleme }
-//              ESP32 farklı bir yola / alan adına yazıyorsa yalnızca burayı değiştirin.
-const YOL = {
-  ortam:        "sensor_verileri",
-  su:           "su_verileri",
-  pompaAyar:    "pompa_ayarlari",   // { acik_dk, kapali_dk }
-  pompaOzet:    "pompa_ozet",       // { oturum_sayisi, toplam_calisma_sn, son_oturum_sn, son_guncelleme }
-  pompaLog:     "pompa_loglari",    // { baslangic_epoch, bitis_epoch, sure_sn, acik_dk, kapali_dk }
-  kamera:       "sera_kamera",      // { goruntu, cekilme_zamani }
-  role:         "relays"            // { relay1..relay4 : 0/1 }
+// Firebase'deki veri yolları
+const KAMERA_YOLU = "sera_kamera";
+const RELAY_YOLU  = "relays";
+
+// ── EŞİK DEĞERLERİ ─────────────────────────────────────────
+const ESIKLER = {
+  sicaklik: { iyi: [18, 30], uyari: [10, 38] },
+  nem:      { iyi: [50, 80], uyari: [30, 90] }
 };
 
-// ── ÖLÇÜMLER ───────────────────────────────────────────────
-// gecerli: sensörün fiziksel ölçüm aralığı — dışındaki değerler "sensör hatası" sayılır.
-// iyi / uyari: marul (NFT) için kullanılan hedef aralıklar; ihtiyaca göre değiştirin.
-const OLCUMLER = {
-  sicaklik:    { kaynak: "ortam", alan: "sicaklik",     birim: "°C",    ondalik: 1, renk: "#e53e3e",
-                 gecerli: [0, 50],    iyi: [16, 24],    uyari: [10, 30] },
-  nem:         { kaynak: "ortam", alan: "ortam_nemi",   birim: "%",     ondalik: 0, renk: "#3182ce",
-                 gecerli: [20, 95],   iyi: [50, 75],    uyari: [35, 85] },
-  su_sicaklik: { kaynak: "su",    alan: "su_sicakligi", birim: "°C",    ondalik: 1, renk: "#0f766e",
-                 gecerli: [-10, 85],  iyi: [18, 24],    uyari: [15, 28] },
-  tds:         { kaynak: "su",    alan: "tds",          birim: "ppm",   ondalik: 0, renk: "#7c3aed",
-                 gecerli: [0, 1000],  iyi: [400, 900],  uyari: [250, 1000] },
-  ec:          { kaynak: "su",    alan: "ec",           birim: "µS/cm", ondalik: 0, renk: "#d97706",
-                 gecerli: [0, 2000],  iyi: [800, 1800], uyari: [500, 2000] }
-};
-const GRAFIKLI = ["sicaklik", "nem", "su_sicaklik", "ec"];
-
-const ROLELER = [
-  { id: "relay1", ad: "Röle 1", aciklama: "Sulama / Pompa (elle)" },
-  { id: "relay2", ad: "Röle 2", aciklama: "Aydınlatma" },
-  { id: "relay3", ad: "Röle 3", aciklama: "Havalandırma / Fan" },
-  { id: "relay4", ad: "Röle 4", aciklama: "Yedek kanal" }
-];
-
+// ── GRAFİK VERİSİ ──────────────────────────────────────────
 const MAX_NOKTA = 20;
-const ESKI_VERI_DK = 10;   // bu süreden eski veri "güncel değil" olarak işaretlenir
 
-// ── YARDIMCILAR ────────────────────────────────────────────
-const $ = id => document.getElementById(id);
-
-function bildir(mesaj, hata = false) {
-  const el = $("bildirim");
-  el.textContent = mesaj;
-  el.className = "goster" + (hata ? " hata" : "");
-  clearTimeout(bildir.t);
-  bildir.t = setTimeout(() => { el.className = ""; }, 2800);
-}
-
-function epochTarih(sn) {
-  if (sn === undefined || sn === null || isNaN(sn)) return null;
-  const n = Number(sn);
-  return new Date(n > 1e12 ? n : n * 1000);  // saniye ya da milisaniye
-}
-
-// "2026-12-14 14:32:34", epoch (sn/ms) ya da ISO metni → Date
-function zamanCoz(z) {
-  if (z === undefined || z === null || z === "") return null;
-  if (typeof z === "number" || /^\d+$/.test(String(z))) return epochTarih(z);
-  const d = new Date(String(z).replace(" ", "T"));
-  return isNaN(d) ? null : d;
-}
-
-const tarihSaat = d => d ? d.toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
-const saat      = d => d ? d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "—";
-
-function sureYaz(sn) {
-  if (sn === undefined || sn === null || isNaN(sn)) return "—";
-  sn = Math.round(Number(sn));
-  const s = Math.floor(sn / 3600), d = Math.floor((sn % 3600) / 60), r = sn % 60;
-  if (s) return `${s} sa ${d} dk`;
-  if (d) return r ? `${d} dk ${r} sn` : `${d} dk`;
-  return `${r} sn`;
-}
-
-function guncellikYaz(elId, d) {
-  const el = $(elId);
-  if (!d) { el.textContent = "Son güncelleme: —"; el.style.color = ""; return; }
-  const dk = (Date.now() - d.getTime()) / 60000;
-  el.textContent = "Son güncelleme: " + tarihSaat(d) + (dk > ESKI_VERI_DK ? " (güncel değil)" : "");
-  el.style.color = dk > ESKI_VERI_DK ? "#b45309" : "";
-}
-
-// ── GRAFİKLER ──────────────────────────────────────────────
-function grafikOlustur(anahtar) {
-  const o = OLCUMLER[anahtar];
-  return new Chart($(anahtar + "-grafik"), {
+// ── GRAFİK KURULUMU ────────────────────────────────────────
+function grafik(canvasId, renk, birim) {
+  return new Chart(document.getElementById(canvasId), {
     type: "line",
-    data: { labels: [], datasets: [{
-      data: [], borderColor: o.renk, backgroundColor: o.renk + "20",
-      borderWidth: 2, pointRadius: 3, fill: true, tension: 0.4, spanGaps: true
-    }]},
+    data: {
+      labels: [],
+      datasets: [{
+        data: [],
+        borderColor: renk,
+        backgroundColor: renk + "20",
+        borderWidth: 2,
+        pointRadius: 3,
+        fill: true,
+        tension: 0.4
+      }]
+    },
     options: {
-      responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: { duration: 300 },
       plugins: { legend: { display: false } },
       scales: {
         x: { ticks: { font: { size: 10 }, maxTicksLimit: 6 }, grid: { display: false } },
-        y: { ticks: { font: { size: 10 }, callback: v => v + " " + o.birim } }
+        y: { ticks: { font: { size: 10 }, callback: v => v + birim } }
       }
     }
   });
 }
-const grafikler = {};
-GRAFIKLI.forEach(k => { grafikler[k] = grafikOlustur(k); });
 
-function grafigeEkle(anahtar, deger, etiket) {
-  const g = grafikler[anahtar];
-  if (!g) return;
-  g.data.labels.push(etiket);
-  g.data.datasets[0].data.push(deger);
-  if (g.data.labels.length > MAX_NOKTA) { g.data.labels.shift(); g.data.datasets[0].data.shift(); }
-  g.update();
-}
+const grafikler = {
+  sicaklik: grafik("sicaklik-grafik", "#e53e3e", "°C"),
+  nem:      grafik("nem-grafik",      "#3182ce", "%")
+};
 
-// ── KARTLAR ────────────────────────────────────────────────
-function durumHesapla(deger, o) {
-  if (deger < o.gecerli[0] || deger > o.gecerli[1]) return { metin: "Sensör hatası?", sinif: "durum-tehlike", hatali: true };
-  if (deger >= o.iyi[0]   && deger <= o.iyi[1])   return { metin: "Normal", sinif: "durum-iyi" };
-  if (deger >= o.uyari[0] && deger <= o.uyari[1]) return { metin: "Dikkat", sinif: "durum-uyari" };
+// ── DURUM HESAPLA ──────────────────────────────────────────
+function durumuHesapla(deger, alan) {
+  const e = ESIKLER[alan];
+  if (deger >= e.iyi[0]    && deger <= e.iyi[1])    return { metin: "Normal",  sinif: "durum-iyi" };
+  if (deger >= e.uyari[0]  && deger <= e.uyari[1])  return { metin: "Dikkat",  sinif: "durum-uyari" };
   return { metin: "Kritik", sinif: "durum-tehlike" };
 }
 
-// Kartı günceller; grafiğe eklenmeye uygun (geçerli) bir değer varsa onu döndürür.
-function kartGuncelle(anahtar, ham) {
-  const o = OLCUMLER[anahtar];
-  const degerEl = $(anahtar + "-deger"), durumEl = $(anahtar + "-durum");
-  const deger = (ham === undefined || ham === null || ham === "") ? NaN : parseFloat(ham);
+// ── KARTIN GÜNCELLENMESİ ───────────────────────────────────
+function kartiGuncelle(alan, deger) {
+  const elemanlar = {
+    sicaklik: { deger: "sicaklik-deger", durum: "sicaklik-durum", birim: "°C" },
+    nem:      { deger: "nem-deger",      durum: "nem-durum",      birim: "%" }
+  };
 
-  if (isNaN(deger)) {
-    degerEl.innerHTML = `—<span class="kart-birim">${o.birim}</span>`;
-    durumEl.textContent = "Veri yok";
-    durumEl.className = "kart-durum durum-bos";
-    return null;
-  }
-  const d = durumHesapla(deger, o);
-  degerEl.innerHTML = deger.toFixed(o.ondalik).replace(".", ",") + `<span class="kart-birim">${o.birim}</span>`;
+  if (deger === undefined || deger === null || isNaN(deger)) return;
+  const el = elemanlar[alan];
+  const d  = durumuHesapla(deger, alan);
+
+  document.getElementById(el.deger).innerHTML =
+    Math.round(deger * 10) / 10 + `<span class="kart-birim">${el.birim}</span>`;
+
+  const durumEl = document.getElementById(el.durum);
   durumEl.textContent = d.metin;
-  durumEl.className = "kart-durum " + d.sinif;
-  durumEl.title = d.hatali ? `Okunan değer sensörün ölçüm aralığının (${o.gecerli[0]}–${o.gecerli[1]} ${o.birim}) dışında; bağlantıyı kontrol edin.` : "";
-  return d.hatali ? null : deger;
+  durumEl.className   = "kart-durum " + d.sinif;
 }
 
-const sonZaman = { ortam: null, su: null };
+// ── FIREBASE KAMERA GÖRÜNTÜSÜNÜ İŞLE ───────────────────────
+function kameraVerisiniIsle(snapshot) {
+  const veri = snapshot.val();
+  if (!veri || !veri.goruntu) return;
 
-function kaynakIsle(kaynak, snapshot, guncellikElId) {
-  const ham = snapshot.val() || {};
-  const zaman = zamanCoz(ham.son_guncelleme);
-  const anahtar = zaman ? zaman.getTime() : JSON.stringify(ham);
-  const yeni = anahtar !== sonZaman[kaynak];
-  sonZaman[kaynak] = anahtar;
+  const alan = document.getElementById("kamera-alan");
+  const rozet = document.getElementById("kamera-durum-rozet");
 
-  Object.keys(OLCUMLER).filter(k => OLCUMLER[k].kaynak === kaynak).forEach(k => {
-    const deger = kartGuncelle(k, ham[OLCUMLER[k].alan]);
-    if (yeni && Object.keys(ham).length) grafigeEkle(k, deger, saat(zaman || new Date()));
-  });
-  guncellikYaz(guncellikElId, zaman);
-  sonVeriZamani[kaynak] = zaman;
-}
-const sonVeriZamani = { ortam: null, su: null };
-setInterval(() => {
-  guncellikYaz("ortam-guncelleme", sonVeriZamani.ortam);
-  guncellikYaz("su-guncelleme", sonVeriZamani.su);
-}, 30000);
-
-// ── POMPA ──────────────────────────────────────────────────
-let pompaAyar = {};
-
-function pompaAyarIsle(snapshot) {
-  pompaAyar = snapshot.val() || {};
-  const formOdakta = document.activeElement && document.activeElement.closest && document.activeElement.closest("#pompa-form");
-  if (!formOdakta) pompaFormuSifirla();
-  $("pompa-rozet").textContent = (pompaAyar.acik_dk != null && pompaAyar.kapali_dk != null)
-    ? `${pompaAyar.acik_dk} dk çalış / ${pompaAyar.kapali_dk} dk bekle` : "Ayar yok";
-}
-
-function pompaFormuSifirla() {
-  $("acik-dk").value = pompaAyar.acik_dk ?? "";
-  $("kapali-dk").value = pompaAyar.kapali_dk ?? "";
-}
-
-function pompaAyarKaydet(e) {
-  e.preventDefault();
-  const acik = parseInt($("acik-dk").value, 10);
-  const kapali = parseInt($("kapali-dk").value, 10);
-  if (!(acik >= 1 && acik <= 240 && kapali >= 1 && kapali <= 240)) {
-    bildir("Süreler 1–240 dakika arasında olmalıdır.", true);
-    return;
-  }
-  const btn = $("pompa-kaydet");
-  btn.disabled = true;
-  db.ref(YOL.pompaAyar).update({ acik_dk: acik, kapali_dk: kapali })
-    .then(() => { bildir(`Kaydedildi: ${acik} dk çalış / ${kapali} dk bekle`); document.activeElement.blur(); })
-    .catch(err => { bildir("Kaydedilemedi: " + err.message, true); console.error(err); })
-    .finally(() => { btn.disabled = false; });
-}
-
-function pompaOzetIsle(snapshot) {
-  const o = snapshot.val() || {};
-  $("ozet-oturum").textContent = o.oturum_sayisi ?? "—";
-  $("ozet-toplam").textContent = sureYaz(o.toplam_calisma_sn);
-  $("ozet-son").textContent    = sureYaz(o.son_oturum_sn);
-  $("ozet-zaman").textContent  = tarihSaat(zamanCoz(o.son_guncelleme));
-}
-
-function pompaLogIsle(snapshot) {
-  const satirlar = [];
-  snapshot.forEach(c => { satirlar.push(c.val()); });
-  satirlar.reverse();   // en yeni üstte
-  const govde = $("log-govde");
-  govde.innerHTML = "";
-  satirlar.forEach(l => {
-    const tr = document.createElement("tr");
-    const hucre = t => { const td = document.createElement("td"); td.textContent = t; tr.appendChild(td); };
-    hucre(tarihSaat(epochTarih(l.baslangic_epoch)));
-    hucre(saat(epochTarih(l.bitis_epoch)).slice(0, 5));
-    hucre(sureYaz(l.sure_sn ?? (l.sure_dk != null ? l.sure_dk * 60 : undefined)));
-    hucre(l.acik_dk != null ? `${l.acik_dk} / ${l.kapali_dk} dk` : "—");
-    govde.appendChild(tr);
-  });
-  $("log-bos").style.display = satirlar.length ? "none" : "block";
-}
-
-// ── RÖLELER ────────────────────────────────────────────────
-function roleKartlariniOlustur() {
-  $("role-grid").innerHTML = ROLELER.map(r => `
-    <div class="role-kart" id="kart-${r.id}">
-      <div class="role-ust">
-        <div><div class="role-ad">${r.ad}</div><div class="role-alt-bilgi">${r.aciklama}</div></div>
-        <span class="role-rozet" id="durum-${r.id}">KAPALI</span>
-      </div>
-      <div class="buton-grup">
-        <button class="btn btn-ana" onclick="roleAyarla('${r.id}', 1)">AÇ</button>
-        <button class="btn btn-ikincil" onclick="roleAyarla('${r.id}', 0)">KAPAT</button>
-      </div>
-    </div>`).join("");
-}
-
-function roleAyarla(id, durum) {
-  db.ref(YOL.role + "/" + id).set(durum)
-    .then(() => bildir(`${ROLELER.find(r => r.id === id).ad}: ${durum ? "AÇIK" : "KAPALI"}`))
-    .catch(err => { bildir("Röle komutu gönderilemedi: " + err.message, true); console.error(err); });
-}
-
-function roleDurumlariniIsle(snapshot) {
-  const v = snapshot.val() || {};
-  ROLELER.forEach(r => {
-    const acik = v[r.id] === 1 || v[r.id] === true || v[r.id] === "1";
-    $("kart-" + r.id).classList.toggle("acik", acik);
-    $("durum-" + r.id).textContent = acik ? "AÇIK" : "KAPALI";
-  });
-}
-
-// ── KAMERA ─────────────────────────────────────────────────
-function kameraIsle(snapshot) {
-  const v = snapshot.val();
-  if (!v || !v.goruntu) return;
-  const src = String(v.goruntu);
-  const tamSrc = /^(data:image\/|https?:\/\/)/.test(src) ? src : "data:image/jpeg;base64," + src;
-  const zaman = zamanCoz(v.cekilme_zamani);
-  const zamanMetni = zaman ? tarihSaat(zaman) : (v.cekilme_zamani || "");
-
-  const rozet = $("kamera-durum-rozet");
-  if (zamanMetni) {
-    rozet.textContent = "Son çekim • " + zamanMetni;
+  if (veri.cekilme_zamani) {
+    rozet.textContent = "Güncel • " + veri.cekilme_zamani;
     rozet.style.background = "#d1fae5";
     rozet.style.color = "#065f46";
   }
 
-  const kap = document.createElement("div");
-  kap.className = "kamera-aktif";
-  const img = document.createElement("img");
-  img.alt = "Son bitki görüntüsü";
-  img.src = tamSrc;
-  img.onerror = () => { kap.innerHTML = '<div style="color:#a0aec0;text-align:center;padding:80px 20px">Görüntü verisi yüklenemedi</div>'; };
-  kap.appendChild(img);
-  if (zamanMetni) {
-    const et = document.createElement("div");
-    et.className = "kamera-zaman-etiketi";
-    et.textContent = "Çekim: " + zamanMetni;
-    kap.appendChild(et);
-  }
-  $("kamera-alan").replaceChildren(kap);
+  alan.innerHTML = `
+    <div class="kamera-aktif">
+      <img src="${veri.goruntu}" alt="Son sera görüntüsü"
+           onerror="this.parentElement.innerHTML='<div style=\'color:#a0aec0;text-align:center;padding:80px 20px\'>Görüntü verisi yüklenemedi</div>'">
+      ${veri.cekilme_zamani ? `<div class="kamera-zaman-etiketi">Çekim: ${veri.cekilme_zamani}</div>` : ""}
+    </div>`;
 }
 
-// ── FIREBASE BAŞLAT ────────────────────────────────────────
-roleKartlariniOlustur();
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+// ── RÖLE KONTROL FONKSİYONLARI ─────────────────────────────
+function roleAyarla(relayAdi, durum) {
+  db.ref(RELAY_YOLU + "/" + relayAdi).set(durum)
+    .catch(error => {
+      alert("Röle komutu gönderilemedi: " + error.message);
+      console.error("Firebase röle yazma hatası:", error);
+    });
+}
 
-function dinle(yol, isleyici, sorgu) {
-  (sorgu || db.ref(yol)).on("value", isleyici, err => {
-    console.error(`Firebase okuma hatası (${yol}):`, err);
-    $("durum-nokta").className = "hata";
-    $("durum-yazi").textContent = "Okuma hatası";
+function roleDurumlariniIsle(snapshot) {
+  const veriler = snapshot.val() || {};
+  ["relay1", "relay2", "relay3", "relay4"].forEach(relay => {
+    const acikMi  = veriler[relay] === 1 || veriler[relay] === true;
+    const kartEl  = document.getElementById("kart-" + relay);
+    const rozetEl = document.getElementById("durum-" + relay);
+
+    if (kartEl && rozetEl) {
+      kartEl.classList.toggle("acik", acikMi);
+      rozetEl.textContent = acikMi ? "AÇIK" : "KAPALI";
+    }
   });
 }
 
-// Bağlantı durumu
-db.ref(".info/connected").on("value", s => {
-  const bagli = s.val() === true;
-  $("durum-nokta").className = bagli ? "bagli" : "hata";
-  $("durum-yazi").textContent = bagli ? "Bağlı" : "Bağlantı yok";
-});
+// ── FIREBASE BAŞLAT ────────────────────────────────────────
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
 
-dinle(YOL.ortam, s => kaynakIsle("ortam", s, "ortam-guncelleme"));
-dinle(YOL.su,    s => kaynakIsle("su",    s, "su-guncelleme"));
-dinle(YOL.pompaAyar, pompaAyarIsle);
-dinle(YOL.pompaOzet, pompaOzetIsle);
-dinle(YOL.pompaLog,  pompaLogIsle, db.ref(YOL.pompaLog).orderByKey().limitToLast(8));
-dinle(YOL.role,      roleDurumlariniIsle);
-dinle(YOL.kamera,    kameraIsle);
+// Röle durumlarını dinle
+db.ref(RELAY_YOLU).on("value",
+  snapshot => { roleDurumlariniIsle(snapshot); },
+  error => {
+    console.error("Firebase röle okuma hatası:", error);
+  }
+);
+
+// ── MT15 HAVA KALİTESİ SENSÖRÜ ─────────────────────────────
+// ESP32 bu yola yazıyor: sensors/<cihaz>/latest ve sensors/<cihaz>/history
+const MT15_YOLU = "sensors/eb062e042c77a1fb55nu7h";
+
+// Değer ne kadar düşükse o kadar iyi: [iyi üst sınır, dikkat üst sınır]
+// (yaklaşık, genel iç ortam kılavuz değerleri)
+const MT15_ESIKLER = {
+  co2:         [800, 1200],    // ppm
+  pm25:        [15, 35],       // µg/m³
+  pm10:        [45, 100],      // µg/m³
+  pm1:         [15, 35],       // µg/m³
+  formaldehit: [0.08, 0.1]     // mg/m³
+};
+
+const MT15_ONDALIK = { co2: 0, pm25: 0, pm10: 0, pm1: 0, formaldehit: 3 };
+
+const MT15_BIRIM = { co2: "ppm", pm25: "µg/m³", pm10: "µg/m³", pm1: "µg/m³", formaldehit: "mg/m³" };
+
+const HKI_METIN = {
+  level_1: { metin: "İyi",       sinif: "durum-iyi" },
+  level_2: { metin: "Orta",      sinif: "durum-uyari" },
+  level_3: { metin: "Kötü",      sinif: "durum-tehlike" },
+  level_4: { metin: "Çok kötü",  sinif: "durum-tehlike" }
+};
+
+function mt15Durum(alan, deger) {
+  const [iyi, uyari] = MT15_ESIKLER[alan];
+  if (deger <= iyi)   return { metin: "Normal", sinif: "durum-iyi" };
+  if (deger <= uyari) return { metin: "Dikkat", sinif: "durum-uyari" };
+  return { metin: "Kritik", sinif: "durum-tehlike" };
+}
+
+function mt15KartGuncelle(alan, deger) {
+  const degerEl = document.getElementById(alan + "-deger");
+  const durumEl = document.getElementById(alan + "-durum");
+  if (!degerEl || deger === undefined || deger === null || isNaN(deger)) return;
+
+  degerEl.innerHTML = Number(deger).toFixed(MT15_ONDALIK[alan]) +
+    `<span class="kart-birim">${MT15_BIRIM[alan]}</span>`;
+  const d = mt15Durum(alan, Number(deger));
+  durumEl.textContent = d.metin;
+  durumEl.className   = "kart-durum " + d.sinif;
+}
+
+function zamanYaz(ms, uzun) {
+  if (!ms) return "—";
+  const t = new Date(ms);
+  return uzun ? t.toLocaleString("tr-TR") : t.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+}
+
+function mt15Isle(snapshot) {
+  const v = snapshot.val();
+  if (!v) return;
+
+  kartiGuncelle("sicaklik", v.sicaklik);
+  kartiGuncelle("nem",      v.nem);
+  ["co2", "pm25", "pm10", "pm1", "formaldehit"].forEach(alan => mt15KartGuncelle(alan, v[alan]));
+
+  const hki = HKI_METIN[v.hava_kalitesi] || { metin: v.hava_kalitesi ?? "—", sinif: "" };
+  document.getElementById("hki-deger").textContent = hki.metin;
+  const hkiDurum = document.getElementById("hki-durum");
+  hkiDurum.textContent = v.hava_kalitesi ?? "—";
+  hkiDurum.className   = "kart-durum " + hki.sinif;
+
+  document.getElementById("mt15-bilgi").textContent =
+    v.pil !== undefined ? "Pil %" + v.pil + (v.sarj_oluyor ? " (şarjda)" : "") : "";
+
+  document.getElementById("son-guncelleme").textContent =
+    "Son güncelleme: " + zamanYaz(v.timestamp, true);
+  document.getElementById("durum-nokta").className = "bagli";
+  document.getElementById("durum-yazi").textContent = "Bağlı";
+}
+
+// Geçmiş grafikleri: history'den son 20 kaydı çiz
+const mt15Grafikler = {
+  co2:  grafik("co2-grafik",  "#805ad5", " ppm"),
+  pm25: grafik("pm25-grafik", "#dd6b20", "")
+};
+
+function mt15GecmisIsle(snapshot) {
+  const etiketler = [], co2 = [], pm25 = [], sic = [], nem = [];
+  snapshot.forEach(kayit => {
+    const v = kayit.val();
+    etiketler.push(zamanYaz(v.timestamp, false));
+    co2.push(v.co2 ?? null);
+    pm25.push(v.pm25 ?? null);
+    sic.push(v.sicaklik ?? null);
+    nem.push(v.nem ?? null);
+  });
+  [["sicaklik", sic], ["nem", nem]].forEach(([alan, veri]) => {
+    const g = grafikler[alan];
+    g.data.labels = etiketler.slice();
+    g.data.datasets[0].data = veri;
+    g.update();
+  });
+  [["co2", co2], ["pm25", pm25]].forEach(([alan, veri]) => {
+    const g = mt15Grafikler[alan];
+    g.data.labels = etiketler.slice();
+    g.data.datasets[0].data = veri;
+    g.update();
+  });
+}
+
+db.ref(MT15_YOLU + "/latest").on("value", mt15Isle,
+  error => {
+    document.getElementById("durum-nokta").className = "hata";
+    document.getElementById("durum-yazi").textContent = "Bağlantı hatası";
+    console.error("Firebase MT15 hatası:", error);
+  });
+
+db.ref(MT15_YOLU + "/history").orderByKey().limitToLast(MAX_NOKTA).on("value", mt15GecmisIsle,
+  error => console.error("Firebase MT15 geçmiş hatası:", error));
+
+// ── SU ÖLÇÜMLERİ (TDS, EC, SU SICAKLIĞI) ──────────────────
+// Su sensörünü okuyan cihaz bu yola şu alanlarla yazmalı: tds, ec, su_sicakligi
+const SU_YOLU = "su_verileri";
+
+// [Dikkat alt, İyi alt, İyi üst, Dikkat üst] — hidroponik için yaklaşık değerler
+const SU_ESIKLER = {
+  tds:          [300, 500, 1500, 2000],   // ppm
+  ec:           [0.6, 1.0, 2.5, 3.0],     // mS/cm
+  su_sicakligi: [15, 18, 24, 28]          // °C
+};
+const SU_BIRIM   = { tds: "ppm", ec: "mS/cm", su_sicakligi: "°C" };
+const SU_ONDALIK = { tds: 0, ec: 2, su_sicakligi: 1 };
+
+function suKartGuncelle(alan, deger) {
+  if (deger === undefined || deger === null || isNaN(Number(deger))) return;
+  const x = Number(deger);
+  const [dAlt, iAlt, iUst, dUst] = SU_ESIKLER[alan];
+  let d;
+  if (x >= iAlt && x <= iUst)      d = { metin: "Normal", sinif: "durum-iyi" };
+  else if (x >= dAlt && x <= dUst) d = { metin: "Dikkat", sinif: "durum-uyari" };
+  else                             d = { metin: "Kritik", sinif: "durum-tehlike" };
+
+  document.getElementById(alan + "-deger").innerHTML =
+    x.toFixed(SU_ONDALIK[alan]) + `<span class="kart-birim">${SU_BIRIM[alan]}</span>`;
+  const el = document.getElementById(alan + "-durum");
+  el.textContent = d.metin;
+  el.className   = "kart-durum " + d.sinif;
+}
+
+db.ref(SU_YOLU).on("value",
+  snapshot => {
+    const v = snapshot.val();
+    if (!v) return;
+    ["tds", "ec", "su_sicakligi"].forEach(alan => suKartGuncelle(alan, v[alan]));
+    const zaman = v.timestamp ? zamanYaz(v.timestamp, true) : (v.son_guncelleme ?? "");
+    document.getElementById("su-bilgi").textContent = zaman ? "Son ölçüm: " + zaman : "";
+  },
+  error => console.error("Firebase su verisi hatası:", error));
+
+// Kamera verisini dinle
+db.ref(KAMERA_YOLU).on("value",
+  snapshot => { kameraVerisiniIsle(snapshot); },
+  error => {
+    console.error("Firebase kamera hatası:", error);
+  }
+);
 </script>
 </body>
 </html>
